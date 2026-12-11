@@ -2,10 +2,14 @@
 
 [ext_resource type="Script" path="res://Weapon.cs" id="1_weapon"]
 [ext_resource type="AudioStream" path="res://sounds/vuoto.wav" id="2_empty"]
+[ext_resource type="AudioStream" path="res://sounds/bloccata.wav" id="3_denied"]
+[ext_resource type="AudioStream" path="res://sounds/colpo_bersaglio.wav" id="4_hit"]
 
 [node name="Weapon" type="Node3D"]
 script = ExtResource("1_weapon")
 EmptySound = ExtResource("2_empty")
+DeniedSound = ExtResource("3_denied")
+TargetHitSound = ExtResource("4_hit")
 
 [node name="ModelHolder" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, -0.17, -0.34)
@@ -14,6 +18,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, -0.17, -0.34)
 light_color = Color(1, 0.8, 0.45, 1)
 light_energy = 4.0
 omni_range = 3.0
+
+[node name="LuceArma" type="OmniLight3D" parent="ModelHolder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.22, 0.15)
+light_color = Color(0.95, 0.93, 0.88, 1)
+light_energy = 0.3
+omni_range = 0.9
+omni_attenuation = 1.5
 
 [node name="ShotPlayer" type="AudioStreamPlayer" parent="."]
 volume_db = -4.0

@@ -33,7 +33,7 @@ public partial class ScoreManager : Node
         if (shot.Zone != HitZone.Miss)
         {
             Session.ShotsHit++;
-            Session.Score += (int)shot.Zone;   // il valore dell'enum corrisponde ai punti
+            Session.Score += shot.Points;   // zona × moltiplicatore di distanza
         }
         Session.Shots.Add(shot);
         EmitSignal(SignalName.ScoreChanged, Session.Score, GetAccuracy());

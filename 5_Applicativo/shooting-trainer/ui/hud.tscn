@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" path="res://ui/ui_theme.tres" id="1"]
 [ext_resource type="Script" path="res://ui/Hud.cs" id="2"]
-[ext_resource type="Texture2D" path="res://ui/crosshair.svg" id="3"]
+[ext_resource type="Script" path="res://ui/Crosshair.cs" id="crosshair_script"]
 
 
 [node name="Hud" type="CanvasLayer"]
@@ -17,22 +17,20 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("1")
 
-[node name="Crosshair" type="TextureRect" parent="Root"]
+[node name="Crosshair" type="Control" parent="Root"]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -24.0
-offset_top = -24.0
-offset_right = 24.0
-offset_bottom = 24.0
+offset_left = -80.0
+offset_top = -80.0
+offset_right = 80.0
+offset_bottom = 80.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("3")
-expand_mode = 1
-stretch_mode = 5
+script = ExtResource("crosshair_script")
 
 [node name="ScorePanel" type="PanelContainer" parent="Root"]
 offset_left = 30.0
@@ -119,53 +117,6 @@ size_flags_vertical = 4
 theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 8
 columns = 15
-
-[node name="Notice" type="PanelContainer" parent="Root"]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -240.0
-offset_top = 170.0
-offset_right = 240.0
-offset_bottom = 270.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_type_variation = &"HudPanel"
-
-[node name="VBox" type="VBoxContainer" parent="Root/Notice"]
-theme_override_constants/separation = 10
-
-[node name="NoticeLabel" type="Label" parent="Root/Notice/VBox"]
-text = "RICARICA…"
-theme_type_variation = &"HeadLabel"
-horizontal_alignment = 1
-
-[node name="ReloadBar" type="ProgressBar" parent="Root/Notice/VBox"]
-custom_minimum_size = Vector2(0, 12)
-max_value = 1.0
-value = 0.5
-show_percentage = false
-
-[node name="Prompt" type="Label" parent="Root"]
-text = "Premi R per ricaricare"
-horizontal_alignment = 1
-visible = false
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -300.0
-offset_top = -170.0
-offset_right = 300.0
-offset_bottom = -120.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_colors/font_color = Color(0.96, 0.72, 0, 1)
-theme_override_font_sizes/font_size = 36
 
 [node name="DebugPanel" type="PanelContainer" parent="Root"]
 visible = false

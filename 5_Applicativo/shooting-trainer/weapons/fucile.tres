@@ -3,7 +3,8 @@
 [ext_resource type="Script" path="res://WeaponData.cs" id="1_data"]
 [ext_resource type="PackedScene" path="res://weapons/fucile_model.tscn" id="2_model"]
 [ext_resource type="AudioStream" path="res://sounds/fucile_sparo.wav" id="3_shot"]
-[ext_resource type="AudioStream" path="res://sounds/ricarica.wav" id="4_reload"]
+[ext_resource type="AudioStream" path="res://sounds/ricarica_fucile.wav" id="4_reload"]
+[ext_resource type="AudioStream" path="res://sounds/vuoto_fucile.wav" id="5_empty"]
 
 [resource]
 script = ExtResource("1_data")
@@ -13,6 +14,16 @@ FireInterval = 0.1
 Automatic = true
 ReloadTime = 1.5
 Recoil = 0.03
+RecoilPitch = 0.35
+RecoilYaw = 0.15
+RecoilRecovery = 8.0
+RecoilDelay = 0.12
+SprayPattern = PackedVector2Array(0.5, 0, 0.55, 0.05, 0.6, -0.05, 0.6, 0.05, 0.55, 0.1, 0.5, 0.1, 0.45, 0.15, 0.4, 0.2, 0.25, 0.35, 0.2, 0.4, 0.15, 0.45, 0.12, 0.4, 0.1, 0.35, 0.1, 0.3, 0.08, -0.4, 0.06, -0.5, 0.05, -0.55, 0.05, -0.55, 0.04, -0.5, 0.04, -0.45, 0.04, -0.4, 0.04, 0.35, 0.04, 0.4, 0.04, 0.45, 0.04, 0.4, 0.04, 0.35, 0.03, -0.3, 0.03, -0.35, 0.03, -0.3, 0.03, -0.25)
+SprayJitter = 0.08
+SpreadPerShot = 0.05
+SpreadMax = 0.3
+SpreadRecovery = 2.0
 Model = ExtResource("2_model")
 ShotSound = ExtResource("3_shot")
 ReloadSound = ExtResource("4_reload")
+EmptySound = ExtResource("5_empty")

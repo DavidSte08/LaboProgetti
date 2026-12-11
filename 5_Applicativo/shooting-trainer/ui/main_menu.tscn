@@ -266,7 +266,7 @@ focus_mode = 0
 text = "ESCI"
 
 [node name="Controls" type="Label" parent="."]
-text = "WASD  muovi     ·     MOUSE  mira     ·     CLICK  spara     ·     R  ricarica     ·     ESC  pausa"
+text = "WASD  muovi     ·     MOUSE  mira     ·     CLICK  spara     ·     DESTRO  trattieni il fiato     ·     R  ricarica     ·     ESC  pausa"
 theme_type_variation = &"MutedLabel"
 horizontal_alignment = 1
 anchors_preset = 7

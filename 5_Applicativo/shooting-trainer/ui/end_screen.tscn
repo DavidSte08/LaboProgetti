@@ -136,11 +136,6 @@ text = "MAPPA DEI COLPI"
 theme_type_variation = &"MutedLabel"
 size_flags_horizontal = 3
 
-[node name="Optional" type="Label" parent="Center/Layout/Body/MapPanel/VBox/Header"]
-text = "FACOLTATIVA"
-theme_type_variation = &"SmallLabel"
-theme_override_colors/font_color = Color(0.96, 0.72, 0, 1)
-
 [node name="HitMap" type="Control" parent="Center/Layout/Body/MapPanel/VBox"]
 custom_minimum_size = Vector2(0, 470)
 size_flags_vertical = 3

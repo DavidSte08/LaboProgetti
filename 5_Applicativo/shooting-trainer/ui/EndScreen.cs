@@ -14,6 +14,15 @@ public partial class EndScreen : Control
     private Label _modeWeapon, _score, _hits, _accuracy;
     private HitMap _hitMap;
 
+    private Label _recordLabel;
+
+    // Riga sotto il titolo: "NUOVO RECORD!" oppure il record da battere.
+    public void ShowRecord(bool isNew, string bestText)
+    {
+        _recordLabel.Text = isNew ? "NUOVO RECORD!" : $"Record: {bestText}";
+        _recordLabel.Modulate = isNew ? new Color(1f, 0.82f, 0.3f) : new Color(0.66f, 0.71f, 0.78f);
+    }
+
     public override void _Ready()
     {
         _modeWeapon = GetNode<Label>("Center/Layout/PillRow/Pill/ModeWeapon");
@@ -23,6 +32,11 @@ public partial class EndScreen : Control
         _hitMap = GetNode<HitMap>("Center/Layout/Body/MapPanel/VBox/HitMap");
         GetNode<Button>("Center/Layout/Body/Left/Buttons/RestartButton").Pressed += OnRestartPressed;
         GetNode<Button>("Center/Layout/Body/Left/Buttons/MenuButton").Pressed += OnMenuPressed;
+
+        _recordLabel = new Label { HorizontalAlignment = HorizontalAlignment.Center, ThemeTypeVariation = "AccentLabel" };
+        var layout = GetNode<VBoxContainer>("Center/Layout");
+        layout.AddChild(_recordLabel);
+        layout.MoveChild(_recordLabel, GetNode("Center/Layout/PillRow").GetIndex() + 1);
 
         if (ShowDemoData) ShowDemo();
     }
