@@ -35,7 +35,7 @@ size = Vector3(0.024, 0.008, 0.19)
 
 [sub_resource type="BoxMesh" id="m2"]
 material = SubResource("scuro")
-size = Vector3(0.031, 0.012, 0.04)
+size = Vector3(0.01, 0.012, 0.04)
 
 [sub_resource type="CylinderMesh" id="m3"]
 material = SubResource("canna")
@@ -127,39 +127,41 @@ size = Vector3(0.029, 0.11, 0.044)
 
 [sub_resource type="BoxMesh" id="m23"]
 material = SubResource("scuro")
-size = Vector3(0.0295, 0.012, 0.03)
+size = Vector3(0.031, 0.012, 0.03)
 
 [sub_resource type="BoxMesh" id="m24"]
 material = SubResource("scuro")
-size = Vector3(0.0295, 0.012, 0.03)
+size = Vector3(0.031, 0.012, 0.03)
 
 [sub_resource type="BoxMesh" id="m25"]
 material = SubResource("scuro")
-size = Vector3(0.0295, 0.012, 0.03)
+size = Vector3(0.031, 0.012, 0.03)
 
 [sub_resource type="BoxMesh" id="m26"]
 material = SubResource("scuro")
-size = Vector3(0.0295, 0.012, 0.03)
+size = Vector3(0.031, 0.012, 0.03)
 
 [sub_resource type="BoxMesh" id="m27"]
 material = SubResource("acciaio")
 size = Vector3(0.031, 0.012, 0.048)
 
 [node name="PistolaModel" type="Node3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.015, -0.08)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.03, -0.08)
 
-[node name="Carrello" type="MeshInstance3D" parent="."]
+[node name="Carrello" type="Node3D" parent="."]
+
+[node name="Carrello" type="MeshInstance3D" parent="Carrello"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.047, -0.06)
 mesh = SubResource("m0")
 cast_shadow = 0
 
-[node name="CarrelloSmusso" type="MeshInstance3D" parent="."]
+[node name="CarrelloSmusso" type="MeshInstance3D" parent="Carrello"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.064, -0.06)
 mesh = SubResource("m1")
 cast_shadow = 0
 
-[node name="FinestraEspulsione" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0005, 0.055, -0.06)
+[node name="FinestraEspulsione" type="MeshInstance3D" parent="Carrello"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0105, 0.055, -0.06)
 mesh = SubResource("m2")
 cast_shadow = 0
 
@@ -168,62 +170,62 @@ transform = Transform3D(1, 0, 0, 0, 6.123e-17, -1, 0, 1, 6.123e-17, 0, 0.054, -0
 mesh = SubResource("m3")
 cast_shadow = 0
 
-[node name="Riga0" type="MeshInstance3D" parent="."]
+[node name="Riga0" type="MeshInstance3D" parent="Carrello"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046, 0.004)
 mesh = SubResource("m4")
 cast_shadow = 0
 
-[node name="Riga1" type="MeshInstance3D" parent="."]
+[node name="Riga1" type="MeshInstance3D" parent="Carrello"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046, 0.0095)
 mesh = SubResource("m5")
 cast_shadow = 0
 
-[node name="Riga2" type="MeshInstance3D" parent="."]
+[node name="Riga2" type="MeshInstance3D" parent="Carrello"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046, 0.015)
 mesh = SubResource("m6")
 cast_shadow = 0
 
-[node name="Riga3" type="MeshInstance3D" parent="."]
+[node name="Riga3" type="MeshInstance3D" parent="Carrello"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046, 0.0205)
 mesh = SubResource("m7")
 cast_shadow = 0
 
-[node name="Riga4" type="MeshInstance3D" parent="."]
+[node name="Riga4" type="MeshInstance3D" parent="Carrello"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046, 0.026)
 mesh = SubResource("m8")
 cast_shadow = 0
 
-[node name="Riga5" type="MeshInstance3D" parent="."]
+[node name="Riga5" type="MeshInstance3D" parent="Carrello"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046, 0.0315)
 mesh = SubResource("m9")
 cast_shadow = 0
 
-[node name="Volata" type="MeshInstance3D" parent="."]
+[node name="Volata" type="MeshInstance3D" parent="Carrello"]
 transform = Transform3D(1, 0, 0, 0, 6.123e-17, -1, 0, 1, 6.123e-17, 0, 0.047, -0.156)
 mesh = SubResource("m10")
 cast_shadow = 0
 
-[node name="Mirino" type="MeshInstance3D" parent="."]
+[node name="Mirino" type="MeshInstance3D" parent="Carrello"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.071, -0.148)
 mesh = SubResource("m11")
 cast_shadow = 0
 
-[node name="MirinoPunto" type="MeshInstance3D" parent="."]
+[node name="MirinoPunto" type="MeshInstance3D" parent="Carrello"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.073, -0.1452)
 mesh = SubResource("m12")
 cast_shadow = 0
 
-[node name="Tacca" type="MeshInstance3D" parent="."]
+[node name="Tacca" type="MeshInstance3D" parent="Carrello"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.071, 0.025)
 mesh = SubResource("m13")
 cast_shadow = 0
 
-[node name="TaccaPuntoS" type="MeshInstance3D" parent="."]
+[node name="TaccaPuntoS" type="MeshInstance3D" parent="Carrello"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.006, 0.073, 0.0208)
 mesh = SubResource("m14")
 cast_shadow = 0
 
-[node name="TaccaPuntoD" type="MeshInstance3D" parent="."]
+[node name="TaccaPuntoD" type="MeshInstance3D" parent="Carrello"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 0.073, 0.0208)
 mesh = SubResource("m15")
 cast_shadow = 0
@@ -290,3 +292,6 @@ cast_shadow = 0
 
 [node name="Muzzle" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.047, -0.17)
+
+[node name="Espulsione" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.055, -0.06)

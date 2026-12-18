@@ -36,6 +36,22 @@ public partial class Weapon : Node3D
     private AudioStreamPlayer _shotPlayer, _reloadPlayer, _emptyPlayer, _deniedPlayer, _hitPlayer;
     private bool _trigger;
     private Vector3 _restPosition;
+
+    // Rinculo del modello: una molla con un po' di rimbalzo. Con il fucile in raffica i colpi si sommano.
+    private Vector3 _kickPos, _kickPosVel, _kickRot, _kickRotVel;
+    private Transform3D _modelBase;
+    private static readonly Vector3 KickPivot = new(0, -0.06f, 0.06f);   // circa la mano sull'impugnatura
+    private const float KickStiffness = 220f, KickDamping = 13f;
+
+    // Carrello della pistola / otturatore del fucile: scorrono indietro a ogni colpo.
+    private Node3D _slide;
+    private Vector3 _slideRest;
+    private Tween _slideTween;
+    private bool _slideLocked;                      // pistola scarica: il carrello resta aperto
+
+    // Fiammata alla volata, visibile per un attimo a ogni colpo.
+    private Node3D _muzzleFlash;
+    private static StandardMaterial3D _flashMaterial;
     private Tween _recoilTween, _reloadTween;
     private float _spread;                       // cono di dispersione attuale in gradi
     private int _sprayIndex;                     // numero del colpo nella raffica attuale (spray pattern)
@@ -55,6 +71,7 @@ public partial class Weapon : Node3D
         AddChild(_deniedPlayer);
         _hitPlayer = new AudioStreamPlayer { Stream = TargetHitSound, VolumeDb = -9f };
         AddChild(_hitPlayer);
+
         _restPosition = _modelHolder.Position;
         _flash.Visible = false;
     }
@@ -75,9 +92,19 @@ public partial class Weapon : Node3D
         _modelHolder.AddChild(_model);
         _modelHolder.Position = _restPosition;
         _modelHolder.Rotation = Vector3.Zero;
+        // Il modello va sul livello dell'arma: lo disegna solo la camera di VistaArma.
+        foreach (var node in _model.FindChildren("*", "GeometryInstance3D", true, false))
+            ((GeometryInstance3D)node).Layers = VistaArma.LivelloArma;
+
+        _modelBase = _model.Transform;
+        _kickPos = _kickPosVel = _kickRot = _kickRotVel = Vector3.Zero;
+        _slide = _model.GetNodeOrNull<Node3D>("Carrello") ?? _model.GetNodeOrNull<Node3D>("Otturatore");
+        _slideRest = _slide?.Position ?? Vector3.Zero;
+        _slideLocked = false;
 
         // Il lampo di sparo si sposta sulla volata del modello (nodo "Muzzle").
         var muzzle = _model.GetNodeOrNull<Node3D>("Muzzle");
+        _muzzleFlash = muzzle != null ? CreateMuzzleFlash(muzzle) : null;
         _flash.Position = muzzle != null ? muzzle.Position : new Vector3(0, 0, -0.3f);
 
         _shotPlayer.Stream = data.ShotSound;
@@ -105,6 +132,8 @@ public partial class Weapon : Node3D
     public override void _Process(double delta)
     {
         if (State == null) return;
+
+        UpdateKick((float)delta);
 
         // Fucile automatico: continua a sparare finché il grilletto resta premuto.
         if (_trigger && State.Data.Automatic) Shoot();
@@ -142,9 +171,14 @@ public partial class Weapon : Node3D
         double now = Now();
         bool continuous = State.Data.Automatic && State.LastShotTime >= 0 && now - State.LastShotTime < State.Data.FireInterval * 1.5;
         State.LastShotTime = continuous ? State.LastShotTime + State.Data.FireInterval : now;
-        _shotPlayer.PitchScale = _rng.RandfRange(0.94f, 1.06f);   // ogni colpo suona un po' diverso
+        // Ogni colpo suona un po' diverso; con il fucile meno, così la raffica resta uniforme.
+        float variazione = State.Data.Automatic ? 0.03f : 0.06f;
+        _shotPlayer.PitchScale = _rng.RandfRange(1f - variazione, 1f + variazione);
         _shotPlayer.Play();
         PlayShotEffects();
+        // Il bossolo esce dalla finestra di espulsione e cade a terra (suona quando la tocca).
+        if (_model?.GetNodeOrNull<Node3D>("Espulsione") is Node3D espulsione)
+            Bossoli.Espelli(espulsione, GetParent<Node3D>().GlobalBasis, State.Data.Automatic, Owner as CollisionObject3D);
 
         // Il colpo parte nella direzione del mirino, deviata a caso dentro il cono di dispersione.
         var result = CastRay(SpreadDirection());
@@ -164,7 +198,11 @@ public partial class Weapon : Node3D
             shot = new ShotResult(HitZone.Miss, Vector2.Zero, -1, 0);
             // Muro, pavimento o bancone: foro e polvere nel punto colpito (REQ-012).
             if (result.Count > 0)
-                Impacts.Add(this, (Vector3)result["position"], (Vector3)result["normal"]);
+            {
+                bool hole = !result["collider"].As<Node>().IsInGroup("senza_fori");   // ringhiere: solo polvere
+                Impacts.Add(this, (Vector3)result["position"], (Vector3)result["normal"], hole,
+                            result["collider"].As<Node>(), (int)result["shape"]);
+            }
         }
 
         // Dopo il colpo: la dispersione cresce e la visuale sale (rinculo, REQ-012).
@@ -227,6 +265,7 @@ public partial class Weapon : Node3D
         State.Ammo += taken;
         if (State.Reserve > 0) State.Reserve -= taken;
 
+        CloseSlide();
         EmitSignal(SignalName.ReloadFinished);
         EmitAmmo();
     }
@@ -258,14 +297,110 @@ public partial class Weapon : Node3D
     // Rinculo del modello e lampo alla volata.
     private void PlayShotEffects()
     {
-        _recoilTween?.Kill();
-        _modelHolder.Position = _restPosition + new Vector3(0, State.Data.Recoil * 0.3f, State.Data.Recoil);
-        _recoilTween = CreateTween();
-        _recoilTween.TweenProperty(_modelHolder, "position", _restPosition, Mathf.Min(State.Data.FireInterval * 0.9f, 0.12f))
-                    .SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        // Calcio dell'arma: indietro, un po' in alto e la canna che si alza; di lato a caso.
+        float r = State.Data.Recoil;   // pistola 0.06, fucile 0.03
+        _kickPosVel += new Vector3(_rng.RandfRange(-0.1f, 0.1f) * r * 11f, r * 4f, r * 11f);
+        _kickRotVel += new Vector3(r * 38f, _rng.RandfRange(-0.3f, 0.3f) * r * 38f, _rng.RandfRange(-0.5f, 0.5f) * r * 38f);
+
+        PlaySlide();
+        ShowMuzzleFlash();
 
         _flash.Visible = true;
         GetTree().CreateTimer(0.04).Timeout += () => _flash.Visible = false;
+    }
+
+    // Molla smorzata: torna a riposo con un piccolo rimbalzo. A passi piccoli, stabile anche a pochi FPS.
+    private void UpdateKick(float delta)
+    {
+        if (_model == null) return;
+        float left = Mathf.Min(delta, 0.1f);
+        while (left > 0f)
+        {
+            float dt = Mathf.Min(left, 1f / 120f);
+            _kickPosVel += (-KickStiffness * _kickPos - KickDamping * _kickPosVel) * dt;
+            _kickPos += _kickPosVel * dt;
+            _kickRotVel += (-KickStiffness * _kickRot - KickDamping * _kickRotVel) * dt;
+            _kickRot += _kickRotVel * dt;
+            left -= dt;
+        }
+        // Rotazione attorno alla mano, non al centro del modello.
+        var rot = new Transform3D(Basis.FromEuler(_kickRot), Vector3.Zero);
+        var kick = new Transform3D(Basis.Identity, _kickPos + KickPivot) * rot * new Transform3D(Basis.Identity, -KickPivot);
+        _model.Transform = kick * _modelBase;
+    }
+
+    private void PlaySlide()
+    {
+        if (_slide == null) return;
+        bool pistol = !State.Data.Automatic;
+        float travel = pistol ? 0.022f : 0.045f;
+        _slideTween?.Kill();
+        _slideTween = CreateTween();
+        _slideTween.TweenProperty(_slide, "position", _slideRest + new Vector3(0, 0, travel), 0.02f);
+        // A caricatore vuoto il carrello della pistola resta aperto fino alla ricarica (come una pistola vera).
+        _slideLocked = pistol && State.Ammo == 0;
+        if (!_slideLocked)
+            _slideTween.TweenProperty(_slide, "position", _slideRest, pistol ? 0.06f : 0.045f)
+                       .SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+    }
+
+    private void CloseSlide()
+    {
+        if (_slide == null || !_slideLocked) return;
+        _slideLocked = false;
+        _slideTween?.Kill();
+        _slideTween = CreateTween();
+        _slideTween.TweenProperty(_slide, "position", _slideRest, 0.06f).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+    }
+
+    // Fiammata: un bagliore rotondo e due "petali" incrociati in avanti, con colore che si somma (additivo).
+    private Node3D CreateMuzzleFlash(Node3D muzzle)
+    {
+        if (_flashMaterial == null)
+        {
+            var gradient = new Gradient();
+            gradient.SetColor(0, new Color(1f, 0.97f, 0.85f, 1f));
+            gradient.SetColor(1, new Color(1f, 0.4f, 0.05f, 0f));
+            gradient.AddPoint(0.3f, new Color(1f, 0.85f, 0.4f, 1f));
+            gradient.AddPoint(0.6f, new Color(1f, 0.6f, 0.15f, 0.7f));
+            var texture = new GradientTexture2D
+            {
+                Gradient = gradient, Fill = GradientTexture2D.FillEnum.Radial,
+                FillFrom = new Vector2(0.5f, 0.5f), FillTo = new Vector2(0.5f, 0f), Width = 64, Height = 64
+            };
+            _flashMaterial = new StandardMaterial3D
+            {
+                AlbedoTexture = texture, ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+                Transparency = BaseMaterial3D.TransparencyEnum.Alpha,   // miscela normale: con "additivo" sull'immagine trasparente dell'arma non si vedrebbe
+                CullMode = BaseMaterial3D.CullModeEnum.Disabled, NoDepthTest = false
+            };
+        }
+        var root = new Node3D { Name = "Fiammata", Visible = false };
+        muzzle.AddChild(root);
+        void Petal(Vector2 size, Vector3 pos, Vector3 rot)
+        {
+            var mi = new MeshInstance3D
+            {
+                Mesh = new QuadMesh { Size = size, Material = _flashMaterial },
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Layers = VistaArma.LivelloArma
+            };
+            root.AddChild(mi);
+            mi.Position = pos; mi.RotationDegrees = rot;
+        }
+        Petal(new Vector2(0.08f, 0.08f), Vector3.Zero, Vector3.Zero);                           // di fronte
+        Petal(new Vector2(0.04f, 0.12f), new Vector3(0, 0, -0.045f), new Vector3(-90, 0, 0));    // orizzontale, in avanti
+        Petal(new Vector2(0.04f, 0.12f), new Vector3(0, 0, -0.045f), new Vector3(-90, 0, 90));   // verticale, in avanti
+        return root;
+    }
+
+    private void ShowMuzzleFlash()
+    {
+        if (_muzzleFlash == null) return;
+        _muzzleFlash.Rotation = new Vector3(0, 0, _rng.RandfRange(0, Mathf.Tau));
+        _muzzleFlash.Scale = Vector3.One * _rng.RandfRange(0.75f, 1.05f);
+        _muzzleFlash.Visible = true;
+        var flash = _muzzleFlash;
+        GetTree().CreateTimer(0.03).Timeout += () => { if (IsInstanceValid(flash)) flash.Visible = false; };
     }
 
     private static double Now() => Time.GetTicksUsec() / 1_000_000.0;

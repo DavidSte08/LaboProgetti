@@ -37,6 +37,8 @@ public partial class Target : StaticBody3D
     private const float LyingAngle = -90f;   // rotazione attorno alla cerniera quando è sdraiato (gradi)
     private const float MoveTime = 0.3f;     // durata del movimento in secondi
     private Tween _moveTween;
+    private AudioStreamPlayer3D _motorPlayer;   // clack del meccanismo quando si alza o si abbassa
+    private static AudioStream _soundUp, _soundDown;
 
     // animate = false: posizione immediata (all'avvio)
     public void SetActive(bool active, bool animate = true)
@@ -51,6 +53,7 @@ public partial class Target : StaticBody3D
             basePlate.Rotation = new Vector3(-angle, 0, 0);
             return;
         }
+        PlayMotor(active);
         _moveTween = CreateTween().SetParallel();
         _moveTween.TweenProperty(this, "rotation:x", angle, MoveTime)
                   .SetTrans(active ? Tween.TransitionType.Back : Tween.TransitionType.Quad)
@@ -58,6 +61,21 @@ public partial class Target : StaticBody3D
         _moveTween.TweenProperty(basePlate, "rotation:x", -angle, MoveTime)
                   .SetTrans(active ? Tween.TransitionType.Back : Tween.TransitionType.Quad)
                   .SetEase(active ? Tween.EaseType.Out : Tween.EaseType.In);
+    }
+
+    private void PlayMotor(bool up)
+    {
+        if (_motorPlayer == null)
+        {
+            _soundUp ??= GD.Load<AudioStream>("res://sounds/bersaglio_su.wav");
+            _soundDown ??= GD.Load<AudioStream>("res://sounds/bersaglio_giu.wav");
+            _motorPlayer = new AudioStreamPlayer3D { VolumeDb = -10f, UnitSize = 6f, MaxDistance = 40f };
+            AddChild(_motorPlayer);
+            _motorPlayer.Position = new Vector3(0, 0.05f, 0);   // alla cerniera
+        }
+        _motorPlayer.Stream = up ? _soundUp : _soundDown;
+        _motorPlayer.PitchScale = (float)GD.RandRange(0.93, 1.07);
+        _motorPlayer.Play();
     }
 
     // Moltiplicatore dei punti in base alla distanza (5 m ×1 … 25 m ×3, REQ-003).

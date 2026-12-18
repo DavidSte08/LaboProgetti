@@ -16,6 +16,9 @@ public partial class Player : CharacterBody3D
     private Camera3D _camera;
     private float _pitch;
     private float _bobTime;
+    private int _lastStep;                       // mezzo ciclo dell'oscillazione = un passo
+    private AudioStreamPlayer _stepPlayer;
+    private AudioStream[] _stepSounds;
     private float _cameraHeight;
     private bool _inputEnabled = true;
     private Vector3 _startPosition;
@@ -39,6 +42,8 @@ public partial class Player : CharacterBody3D
     public bool IsHoldingBreath { get; private set; }
     public bool IsOutOfBreath { get; private set; }  // fiato finito: il mirino trema di più finché non si recupera
     private float _breathTime;
+    private AudioStreamPlayer _breathPlayer;
+    private AudioStream _breathIn, _breathOut, _breathGasp;
     private float _swayAmount = 1f;                  // 0 = fermo (fiato trattenuto), 1 = normale, 2,5 = senza fiato
     private Vector2 _sway;                           // oscillazione attuale in gradi (X = su/giù, Y = laterale)
     private float _swayBoost;                        // oscillazione in più subito dopo una ricarica (secondi rimasti)
@@ -55,6 +60,15 @@ public partial class Player : CharacterBody3D
         Weapon = GetNode<Weapon>("Camera3D/Weapon");
         _cameraHeight = _camera.Position.Y;
         _startPosition = GlobalPosition;
+        AddChild(VistaArma.Crea(_camera));
+        _stepSounds = new[] { GD.Load<AudioStream>("res://sounds/passo1.wav"), GD.Load<AudioStream>("res://sounds/passo2.wav") };
+        _stepPlayer = new AudioStreamPlayer { VolumeDb = -21f };
+        AddChild(_stepPlayer);
+        _breathIn = GD.Load<AudioStream>("res://sounds/respiro_trattieni.wav");
+        _breathOut = GD.Load<AudioStream>("res://sounds/respiro_rilascia.wav");
+        _breathGasp = GD.Load<AudioStream>("res://sounds/respiro_affanno.wav");
+        _breathPlayer = new AudioStreamPlayer { VolumeDb = -20f };
+        AddChild(_breathPlayer);   // l'arma viene disegnata sopra la scena (non entra nel bancone)
     }
 
     // Riporta il giocatore alla posizione di partenza, rivolto verso i bersagli (nuova partita).
@@ -167,9 +181,35 @@ public partial class Player : CharacterBody3D
 
     // Respiro: oscillazione a forma di "8" lento. Il tasto destro la ferma per qualche secondo;
     // se il fiato finisce, il mirino trema di più finché non è recuperato del tutto.
+    // Suoni del respiro: si trattiene (inspira), si lascia (espira), fiato finito (affanno).
+    // Contro lo "spam" del tasto destro: un'inspirazione al massimo ogni 1,2 s, l'espirazione solo se
+    // il fiato è stato trattenuto almeno 0,4 s, e l'affanno non viene mai interrotto.
+    private double _lastInhale = -10, _holdStart;
+    private void PlayBreathSound(bool wasHolding, bool wasOut)
+    {
+        double now = Time.GetTicksMsec() / 1000.0;
+        bool gasping = _breathPlayer.Playing && _breathPlayer.Stream == _breathGasp;
+        AudioStream sound = null;
+        if (IsOutOfBreath && !wasOut) sound = _breathGasp;
+        else if (gasping) return;
+        else if (IsHoldingBreath && !wasHolding)
+        {
+            _holdStart = now;
+            if (now - _lastInhale < 1.2) return;
+            _lastInhale = now;
+            sound = _breathIn;
+        }
+        else if (!IsHoldingBreath && wasHolding && !IsOutOfBreath && now - _holdStart >= 0.4) sound = _breathOut;
+        if (sound == null) return;
+        _breathPlayer.Stream = sound;
+        _breathPlayer.PitchScale = (float)GD.RandRange(0.95, 1.05);
+        _breathPlayer.Play();
+    }
+
     private void UpdateBreath(float d)
     {
         bool wantsHold = _inputEnabled && Input.IsActionPressed("hold_breath");
+        bool wasHolding = IsHoldingBreath, wasOut = IsOutOfBreath;
         IsHoldingBreath = wantsHold && !IsOutOfBreath && Breath > 0f;
 
         if (IsHoldingBreath)
@@ -182,6 +222,7 @@ public partial class Player : CharacterBody3D
             Breath = Mathf.Min(1f, Breath + d / BreathRecoverTime);
             if (IsOutOfBreath && Breath >= 1f) IsOutOfBreath = false;
         }
+        PlayBreathSound(wasHolding, wasOut);
 
         // Quanto oscilla il mirino dipende dalla situazione (REQ-012_5).
         float moving = Mathf.Clamp(new Vector2(Velocity.X, Velocity.Z).Length() / MoveSpeed, 0f, 1f);
@@ -228,7 +269,17 @@ public partial class Player : CharacterBody3D
     {
         float speed = new Vector2(Velocity.X, Velocity.Z).Length();
         if (speed > 0.5f && IsOnFloor())
+        {
             _bobTime += (float)delta * BobSpeed * (speed / MoveSpeed);
+            int step = Mathf.FloorToInt(_bobTime / Mathf.Pi + 0.5f);   // un passo a ogni mezzo ciclo (il primo subito)
+            if (step != _lastStep)
+            {
+                _lastStep = step;
+                _stepPlayer.Stream = _stepSounds[step & 1];
+                _stepPlayer.PitchScale = (float)GD.RandRange(0.9, 1.1);
+                _stepPlayer.Play();
+            }
+        }
         else
             _bobTime = Mathf.Lerp(_bobTime, Mathf.Round(_bobTime / Mathf.Pi) * Mathf.Pi, (float)delta * 10f);
 

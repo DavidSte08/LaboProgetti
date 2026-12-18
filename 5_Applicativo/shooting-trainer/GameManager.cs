@@ -33,6 +33,8 @@ public partial class GameManager : Node3D
     private readonly RandomNumberGenerator _rng = new();
     private const float BaseSensitivity = 0.002f;
     private bool _targetsStarted;
+    private AudioStreamPlayer _beepPlayer, _goPlayer, _endPlayer, _roomPlayer, _clickPlayer;
+    private int _lastBeep;
 
     public override void _Ready()
     {
@@ -62,7 +64,37 @@ public partial class GameManager : Node3D
         _mainMenu.SensitivityChanged += m => _player.MouseSensitivity = BaseSensitivity * m;
         _player.MouseSensitivity = BaseSensitivity * Records.Sensitivity;
 
+        CreateSounds();
         ReturnToMenu();   // all'avvio si vede il menu principale (REQ-007_1)
+    }
+
+    // Suoni di gioco che non appartengono a un oggetto: funzionano anche in pausa e nei menu.
+    private void CreateSounds()
+    {
+        AudioStreamPlayer Make(string file, float db)
+        {
+            var p = new AudioStreamPlayer { Stream = GD.Load<AudioStream>("res://sounds/" + file), VolumeDb = db, ProcessMode = ProcessModeEnum.Always };
+            AddChild(p);
+            return p;
+        }
+        _beepPlayer = Make("bip.wav", -20f);
+        _goPlayer = Make("via.wav", -18f);
+        _endPlayer = Make("fine_partita.wav", -18f);
+        _clickPlayer = Make("click.wav", -16f);
+
+        // Rumore di fondo della sala (ventilazione e luci), molto basso e senza fine.
+        _roomPlayer = Make("sala.wav", -31f);
+        if (_roomPlayer.Stream is AudioStreamWav room)
+        {
+            room.LoopMode = AudioStreamWav.LoopModeEnum.Forward;
+            room.LoopBegin = 0;
+            room.LoopEnd = (int)(room.GetLength() * room.MixRate);
+        }
+        _roomPlayer.Play();
+
+        // Click su tutti i pulsanti dei menu.
+        foreach (var node in GetNode("Menus").FindChildren("*", "BaseButton", true, false))
+            ((BaseButton)node).Pressed += () => _clickPlayer.Play();
     }
 
     // Avvia una partita con la modalità e l'arma scelte (UC-01, REQ-006, REQ-011).
@@ -80,6 +112,7 @@ public partial class GameManager : Node3D
         _score.Reset(_session);
         foreach (Target target in GetTree().GetNodesInGroup("targets")) target.ClearBulletHoles();
         Impacts.Clear(this);
+        Bossoli.Pulisci(this);
 
         // Munizioni di riserva: i caricatori oltre a quello inserito (Classica 2, Precisione 0, A tempo illimitate).
         int reserve = mode.Magazines() > 0 ? (mode.Magazines() - 1) * data.MagazineSize : -1;
@@ -96,6 +129,7 @@ public partial class GameManager : Node3D
         _player.ResetPosition();
         ResetTargets(animate: _targetsStarted);
         _countdown = CountdownTime;
+        _lastBeep = int.MaxValue;
         _targetsStarted = true;
         SetState(GameState.InGame);
     }
@@ -106,6 +140,7 @@ public partial class GameManager : Node3D
         if (State != GameState.InGame) return;
         _session.State = GameState.Ended;
         SetState(GameState.Ended);
+        _endPlayer.Play();
         _endScreen.ShowResults(_session.Score, _score.GetAccuracy(), _session.Shots, _session.Mode, _session.Weapon);
 
         // Record: in tutte le modalità conta il punteggio.
@@ -268,6 +303,12 @@ public partial class GameManager : Node3D
         {
             _countdown -= (float)delta;
             _hud.ShowCountdown(_countdown);
+            int second = Mathf.CeilToInt(_countdown);   // 3, 2, 1: un bip a ogni numero, poi "VIA!"
+            if (second != _lastBeep)
+            {
+                _lastBeep = second;
+                if (second > 0) _beepPlayer.Play(); else _goPlayer.Play();
+            }
             if (_countdown <= 0f) _weapon.IsActive = true;
             if (_session != null) UpdateDebug();
             return;

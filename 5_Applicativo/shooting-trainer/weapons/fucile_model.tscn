@@ -31,7 +31,7 @@ size = Vector3(0.042, 0.055, 0.26)
 
 [sub_resource type="BoxMesh" id="m1"]
 material = SubResource("acciaio")
-size = Vector3(0.038, 0.018, 0.24)
+size = Vector3(0.035, 0.018, 0.24)
 
 [sub_resource type="CylinderMesh" id="m2"]
 material = SubResource("acciaio")
@@ -51,7 +51,7 @@ size = Vector3(0.012, 0.012, 0.02)
 
 [sub_resource type="BoxMesh" id="m5"]
 material = SubResource("scuro")
-size = Vector3(0.043, 0.016, 0.06)
+size = Vector3(0.012, 0.016, 0.06)
 
 [sub_resource type="BoxMesh" id="m6"]
 material = SubResource("acciaio")
@@ -59,7 +59,7 @@ size = Vector3(0.03, 0.016, 0.05)
 
 [sub_resource type="BoxMesh" id="m7"]
 material = SubResource("acciaio")
-size = Vector3(0.03, 0.01, 0.004)
+size = Vector3(0.027, 0.01, 0.004)
 
 [sub_resource type="BoxMesh" id="m8"]
 material = SubResource("legno")
@@ -95,7 +95,7 @@ size = Vector3(0.0255, 0.024, 0.004)
 
 [sub_resource type="BoxMesh" id="m16"]
 material = SubResource("acciaio")
-size = Vector3(0.024, 0.024, 0.05)
+size = Vector3(0.0226, 0.024, 0.0486)
 
 [sub_resource type="BoxMesh" id="m17"]
 material = SubResource("scuro")
@@ -111,7 +111,7 @@ size = Vector3(0.0255, 0.024, 0.004)
 
 [sub_resource type="BoxMesh" id="m20"]
 material = SubResource("acciaio")
-size = Vector3(0.024, 0.024, 0.05)
+size = Vector3(0.0226, 0.024, 0.0486)
 
 [sub_resource type="BoxMesh" id="m21"]
 material = SubResource("scuro")
@@ -127,7 +127,7 @@ size = Vector3(0.0255, 0.024, 0.004)
 
 [sub_resource type="BoxMesh" id="m24"]
 material = SubResource("acciaio")
-size = Vector3(0.024, 0.024, 0.05)
+size = Vector3(0.0226, 0.024, 0.0486)
 
 [sub_resource type="BoxMesh" id="m25"]
 material = SubResource("scuro")
@@ -143,7 +143,7 @@ size = Vector3(0.0255, 0.024, 0.004)
 
 [sub_resource type="BoxMesh" id="m28"]
 material = SubResource("acciaio")
-size = Vector3(0.024, 0.024, 0.05)
+size = Vector3(0.0226, 0.024, 0.0486)
 
 [sub_resource type="BoxMesh" id="m29"]
 material = SubResource("scuro")
@@ -159,7 +159,7 @@ size = Vector3(0.0255, 0.024, 0.004)
 
 [sub_resource type="BoxMesh" id="m32"]
 material = SubResource("acciaio")
-size = Vector3(0.024, 0.024, 0.05)
+size = Vector3(0.0226, 0.024, 0.0486)
 
 [sub_resource type="BoxMesh" id="m33"]
 material = SubResource("scuro")
@@ -175,7 +175,7 @@ size = Vector3(0.0255, 0.024, 0.004)
 
 [sub_resource type="BoxMesh" id="m36"]
 material = SubResource("acciaio")
-size = Vector3(0.024, 0.024, 0.05)
+size = Vector3(0.0226, 0.024, 0.0486)
 
 [sub_resource type="BoxMesh" id="m37"]
 material = SubResource("scuro")
@@ -243,14 +243,16 @@ rings = 1
 
 [sub_resource type="CylinderMesh" id="m50"]
 material = SubResource("scuro")
-top_radius = 0.0145
-bottom_radius = 0.0145
+top_radius = 0.0155
+bottom_radius = 0.0155
 height = 0.01
 radial_segments = 16
 rings = 1
 
 [node name="FucileModel" type="Node3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015, -0.012, -0.07)
+
+[node name="Otturatore" type="Node3D" parent="."]
 
 [node name="Castello" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.04)
@@ -267,18 +269,18 @@ transform = Transform3D(1, 0, 0, 0, 6.123e-17, -1, 0, 1, 6.123e-17, 0, 0.07, -0.
 mesh = SubResource("m2")
 cast_shadow = 0
 
-[node name="Leva" type="MeshInstance3D" parent="."]
+[node name="Leva" type="MeshInstance3D" parent="Otturatore"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.022, 0.026, -0.06)
 mesh = SubResource("m3")
 cast_shadow = 0
 
-[node name="ManigliaArmamento" type="MeshInstance3D" parent="."]
+[node name="ManigliaArmamento" type="MeshInstance3D" parent="Otturatore"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.05, -0.11)
 mesh = SubResource("m4")
 cast_shadow = 0
 
 [node name="FinestraEspulsione" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0005, 0.045, -0.08)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0165, 0.045, -0.08)
 mesh = SubResource("m5")
 cast_shadow = 0
 
@@ -509,3 +511,6 @@ cast_shadow = 0
 
 [node name="Muzzle" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.71)
+
+[node name="Espulsione" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.045, -0.08)

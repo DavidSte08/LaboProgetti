@@ -1,12 +1,15 @@
-﻿Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2012
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36119.2 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShootingTrainer", "ShootingTrainer.csproj", "{59E55E60-8A50-4F39-8B0B-C599C675B0BB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
-	Debug|Any CPU = Debug|Any CPU
-	ExportDebug|Any CPU = ExportDebug|Any CPU
-	ExportRelease|Any CPU = ExportRelease|Any CPU
+		Debug|Any CPU = Debug|Any CPU
+		ExportDebug|Any CPU = ExportDebug|Any CPU
+		ExportRelease|Any CPU = ExportRelease|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{59E55E60-8A50-4F39-8B0B-C599C675B0BB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -15,5 +18,11 @@ Global
 		{59E55E60-8A50-4F39-8B0B-C599C675B0BB}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
 		{59E55E60-8A50-4F39-8B0B-C599C675B0BB}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
 		{59E55E60-8A50-4F39-8B0B-C599C675B0BB}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5C7C8DE7-D358-474E-B570-3D2E41E92DB5}
 	EndGlobalSection
 EndGlobal

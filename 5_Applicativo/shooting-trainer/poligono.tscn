@@ -1,15 +1,15 @@
 [gd_scene format=3]
 
 [sub_resource type="StandardMaterial3D" id="mat_pavimento"]
-albedo_color = Color(0.5, 0.49, 0.46, 1)
+albedo_color = Color(0.4, 0.39, 0.37, 1)
 roughness = 0.85
 
 [sub_resource type="StandardMaterial3D" id="mat_pareti"]
-albedo_color = Color(0.33, 0.37, 0.42, 1)
+albedo_color = Color(0.25, 0.28, 0.32, 1)
 roughness = 0.95
 
 [sub_resource type="StandardMaterial3D" id="mat_soffitto"]
-albedo_color = Color(0.16, 0.17, 0.19, 1)
+albedo_color = Color(0.06, 0.065, 0.07, 1)
 
 [sub_resource type="StandardMaterial3D" id="mat_fondo"]
 albedo_color = Color(0.2, 0.19, 0.18, 1)
@@ -54,19 +54,19 @@ size = Vector3(8, 3.3, 0.2)
 
 [sub_resource type="BoxMesh" id="m_linea_distanza"]
 material = SubResource("mat_linea_bianca")
-size = Vector3(7.4, 0.004, 0.06)
+size = Vector3(7.4, 0.002, 0.1)
 
 [sub_resource type="BoxMesh" id="m_linea_corsia"]
 material = SubResource("mat_linea_gialla")
-size = Vector3(0.05, 0.004, 32)
+size = Vector3(0.05, 0.002, 32)
 
 [sub_resource type="BoxMesh" id="m_plafoniera"]
 material = SubResource("mat_luce")
-size = Vector3(0.25, 0.04, 1.4)
+size = Vector3(0.18, 0.04, 3.6)
 
 [sub_resource type="StandardMaterial3D" id="mat_bancone"]
-albedo_color = Color(0.36, 0.27, 0.19, 1)
-roughness = 0.8
+albedo_color = Color(0.17, 0.18, 0.2, 1)
+roughness = 0.6
 
 [sub_resource type="BoxMesh" id="m_bancone_piano"]
 material = SubResource("mat_bancone")
@@ -77,22 +77,28 @@ material = SubResource("mat_bancone")
 size = Vector3(4, 0.94, 0.04)
 
 [sub_resource type="BoxShape3D" id="s_bancone"]
-size = Vector3(4, 1, 0.5)
+size = Vector3(4.02, 0.06, 0.556)
+
+[sub_resource type="BoxShape3D" id="s_tappetino"]
+size = Vector3(0.6, 0.012, 0.32)
+
+[sub_resource type="BoxShape3D" id="s_bancone_fronte"]
+size = Vector3(4, 0.94, 0.04)
 
 [sub_resource type="BoxMesh" id="m_linea_tiro"]
 material = SubResource("mat_linea_gialla")
-size = Vector3(4, 0.004, 0.08)
+size = Vector3(4, 0.002, 0.08)
 
 [sub_resource type="StandardMaterial3D" id="mat_ringhiera"]
-albedo_color = Color(0.62, 0.64, 0.67, 1)
-metallic = 0.7
-roughness = 0.35
+albedo_color = Color(0.07, 0.07, 0.08, 1)
+metallic = 0.3
+roughness = 0.55
 
 [sub_resource type="CylinderMesh" id="m_palo_r"]
 material = SubResource("mat_ringhiera")
 top_radius = 0.025
 bottom_radius = 0.025
-height = 1.1
+height = 0.98
 radial_segments = 12
 
 [sub_resource type="CylinderMesh" id="m_corrimano"]
@@ -103,7 +109,90 @@ height = 2.65
 radial_segments = 12
 
 [sub_resource type="BoxShape3D" id="s_ringhiera"]
-size = Vector3(0.1, 1.1, 2.65)
+size = Vector3(0.1, 1.0, 2.65)
+
+[sub_resource type="StandardMaterial3D" id="mat_fuga"]
+albedo_color = Color(0.1, 0.11, 0.13, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_fascia"]
+albedo_color = Color(0.42, 0.45, 0.49, 1)
+metallic = 0.3
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="m_fuga_v"]
+material = SubResource("mat_fuga")
+size = Vector3(0.002, 3.3, 0.03)
+
+[sub_resource type="BoxMesh" id="m_fuga_o"]
+material = SubResource("mat_fuga")
+size = Vector3(0.002, 0.03, 32)
+
+[sub_resource type="BoxShape3D" id="s_fascia"]
+size = Vector3(0.06, 0.12, 32)
+
+[sub_resource type="BoxMesh" id="m_fascia"]
+material = SubResource("mat_fascia")
+size = Vector3(0.06, 0.12, 32)
+
+[sub_resource type="BoxMesh" id="m_fuga_fondo"]
+material = SubResource("mat_fuga")
+size = Vector3(0.03, 3.3, 0.002)
+
+[sub_resource type="BoxMesh" id="m_fuga_fondo_o"]
+material = SubResource("mat_fuga")
+size = Vector3(8, 0.03, 0.002)
+
+[sub_resource type="StandardMaterial3D" id="mat_acciaio_b"]
+albedo_color = Color(0.55, 0.57, 0.6, 1)
+metallic = 0.7
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_giallo"]
+albedo_color = Color(0.92, 0.72, 0.1, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="mat_nero"]
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="mat_gomma"]
+albedo_color = Color(0.09, 0.1, 0.1, 1)
+roughness = 0.95
+
+
+[sub_resource type="BoxMesh" id="m_bordo"]
+material = SubResource("mat_acciaio_b")
+size = Vector3(4.02, 0.06, 0.02)
+
+[sub_resource type="BoxMesh" id="m_striscia_g"]
+material = SubResource("mat_giallo")
+size = Vector3(0.1, 0.035, 0.006)
+
+[sub_resource type="BoxMesh" id="m_striscia_n"]
+material = SubResource("mat_nero")
+size = Vector3(0.1, 0.035, 0.006)
+
+[sub_resource type="BoxMesh" id="m_tappetino"]
+material = SubResource("mat_gomma")
+size = Vector3(0.6, 0.012, 0.32)
+
+
+[sub_resource type="BoxMesh" id="m_piedino"]
+material = SubResource("mat_ringhiera")
+size = Vector3(0.09, 0.015, 0.09)
+
+[sub_resource type="CylinderShape3D" id="s_palo_colpi"]
+radius = 0.025
+height = 0.98
+
+[sub_resource type="CylinderShape3D" id="s_corrimano_colpi"]
+radius = 0.022
+height = 2.65
+
+[sub_resource type="BoxShape3D" id="s_plafoniera"]
+size = Vector3(0.18, 0.04, 3.6)
+
 
 [node name="Poligono" type="Node3D"]
 
@@ -152,86 +241,335 @@ mesh = SubResource("m_fondo")
 [node name="Collisione" type="CollisionShape3D" parent="PareteRetro"]
 shape = SubResource("s_fondo")
 
-[node name="Soffitto" type="MeshInstance3D" parent="."]
+[node name="Soffitto" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -14)
+
+[node name="Mesh" type="MeshInstance3D" parent="Soffitto"]
 mesh = SubResource("m_soffitto")
+
+[node name="Collisione" type="CollisionShape3D" parent="Soffitto"]
+shape = SubResource("s_pavimento")
+
+[node name="Pannelli" type="Node3D" parent="."]
+
+[node name="FugaVS0" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, 1.90)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS1" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, 0.30)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS2" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -1.30)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS3" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -2.90)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS4" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -4.50)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS5" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -6.10)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS6" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -7.70)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS7" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -9.30)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS8" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -10.90)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS9" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -12.50)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS10" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -14.10)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS11" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -15.70)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS12" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -17.30)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS13" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -18.90)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS14" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -20.50)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS15" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -22.10)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS16" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -23.70)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS17" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -25.30)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS18" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -26.90)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVS19" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.65, -28.50)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaOS1.1" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 1.1, -14)
+mesh = SubResource("m_fuga_o")
+
+[node name="FugaOS2.2" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.999, 2.2, -14)
+mesh = SubResource("m_fuga_o")
+
+[node name="FasciaS" type="StaticBody3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.97, 1.25, -14)
+
+[node name="Mesh" type="MeshInstance3D" parent="Pannelli/FasciaS"]
+mesh = SubResource("m_fascia")
+
+[node name="Collisione" type="CollisionShape3D" parent="Pannelli/FasciaS"]
+shape = SubResource("s_fascia")
+
+[node name="FugaVD20" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, 1.90)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD21" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, 0.30)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD22" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -1.30)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD23" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -2.90)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD24" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -4.50)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD25" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -6.10)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD26" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -7.70)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD27" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -9.30)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD28" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -10.90)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD29" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -12.50)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD30" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -14.10)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD31" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -15.70)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD32" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -17.30)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD33" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -18.90)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD34" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -20.50)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD35" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -22.10)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD36" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -23.70)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD37" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -25.30)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD38" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -26.90)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaVD39" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.65, -28.50)
+mesh = SubResource("m_fuga_v")
+
+[node name="FugaOD1.1" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 1.1, -14)
+mesh = SubResource("m_fuga_o")
+
+[node name="FugaOD2.2" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.999, 2.2, -14)
+mesh = SubResource("m_fuga_o")
+
+[node name="FasciaD" type="StaticBody3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.97, 1.25, -14)
+
+[node name="Mesh" type="MeshInstance3D" parent="Pannelli/FasciaD"]
+mesh = SubResource("m_fascia")
+
+[node name="Collisione" type="CollisionShape3D" parent="Pannelli/FasciaD"]
+shape = SubResource("s_fascia")
+
+[node name="FugaFondo0" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 1.65, -29.99)
+mesh = SubResource("m_fuga_fondo")
+
+[node name="FugaFondo1" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.65, -29.99)
+mesh = SubResource("m_fuga_fondo")
+
+[node name="FugaFondo2" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.65, -29.99)
+mesh = SubResource("m_fuga_fondo")
+
+[node name="FugaFondo3" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 1.65, -29.99)
+mesh = SubResource("m_fuga_fondo")
+
+[node name="FugaFondoO1.1" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -29.999)
+mesh = SubResource("m_fuga_fondo_o")
+
+[node name="FugaFondoO2.2" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -29.999)
+mesh = SubResource("m_fuga_fondo_o")
+
+[node name="FugaRetro0" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 1.65, 1.999)
+mesh = SubResource("m_fuga_fondo")
+
+[node name="FugaRetro1" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.65, 1.999)
+mesh = SubResource("m_fuga_fondo")
+
+[node name="FugaRetro2" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.65, 1.999)
+mesh = SubResource("m_fuga_fondo")
+
+[node name="FugaRetro3" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 1.65, 1.999)
+mesh = SubResource("m_fuga_fondo")
+
+[node name="FugaRetroO1.1" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 1.999)
+mesh = SubResource("m_fuga_fondo_o")
+
+[node name="FugaRetroO2.2" type="MeshInstance3D" parent="Pannelli"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 1.999)
+mesh = SubResource("m_fuga_fondo_o")
 
 [node name="Segnaletica" type="Node3D" parent="."]
 
 [node name="Linea5m" type="MeshInstance3D" parent="Segnaletica"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0012, -5)
 mesh = SubResource("m_linea_distanza")
 
 [node name="Etichetta5m" type="Label3D" parent="Segnaletica"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -3.2, 0.005, -4.65)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -3.2, 0.0025, -4.65)
 text = "5 m"
-font_size = 96
+font_size = 150
 modulate = Color(0.9, 0.88, 0.8, 0.85)
 
 [node name="Linea10m" type="MeshInstance3D" parent="Segnaletica"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, -10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0012, -10)
 mesh = SubResource("m_linea_distanza")
 
 [node name="Etichetta10m" type="Label3D" parent="Segnaletica"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -3.2, 0.005, -9.65)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -3.2, 0.0025, -9.65)
 text = "10 m"
-font_size = 96
+font_size = 150
 modulate = Color(0.9, 0.88, 0.8, 0.85)
 
 [node name="Linea15m" type="MeshInstance3D" parent="Segnaletica"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, -15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0012, -15)
 mesh = SubResource("m_linea_distanza")
 
 [node name="Etichetta15m" type="Label3D" parent="Segnaletica"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -3.2, 0.005, -14.65)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -3.2, 0.0025, -14.65)
 text = "15 m"
-font_size = 96
+font_size = 150
 modulate = Color(0.9, 0.88, 0.8, 0.85)
 
 [node name="Linea20m" type="MeshInstance3D" parent="Segnaletica"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, -20)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0012, -20)
 mesh = SubResource("m_linea_distanza")
 
 [node name="Etichetta20m" type="Label3D" parent="Segnaletica"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -3.2, 0.005, -19.65)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -3.2, 0.0025, -19.65)
 text = "20 m"
-font_size = 96
+font_size = 150
 modulate = Color(0.9, 0.88, 0.8, 0.85)
 
 [node name="Linea25m" type="MeshInstance3D" parent="Segnaletica"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, -25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0012, -25)
 mesh = SubResource("m_linea_distanza")
 
 [node name="Etichetta25m" type="Label3D" parent="Segnaletica"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -3.2, 0.005, -24.65)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -3.2, 0.0025, -24.65)
 text = "25 m"
-font_size = 96
+font_size = 150
 modulate = Color(0.9, 0.88, 0.8, 0.85)
 
 [node name="Corsia1" type="MeshInstance3D" parent="Segnaletica"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.002, -14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.0012, -14)
 mesh = SubResource("m_linea_corsia")
 
 [node name="Corsia2" type="MeshInstance3D" parent="Segnaletica"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.002, -14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.0012, -14)
 mesh = SubResource("m_linea_corsia")
 
 [node name="Corsia3" type="MeshInstance3D" parent="Segnaletica"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.002, -14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.0012, -14)
 mesh = SubResource("m_linea_corsia")
 
 [node name="Corsia4" type="MeshInstance3D" parent="Segnaletica"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0.002, -14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0.0012, -14)
 mesh = SubResource("m_linea_corsia")
 
 [node name="Luci" type="Node3D" parent="."]
 
 [node name="PlafonieraS1" type="MeshInstance3D" parent="Luci"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 3.27, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.16, 3.27, -2)
 mesh = SubResource("m_plafoniera")
 
 [node name="PlafonieraD1" type="MeshInstance3D" parent="Luci"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 3.27, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16, 3.27, -2)
 mesh = SubResource("m_plafoniera")
 
 [node name="Luce1" type="OmniLight3D" parent="Luci"]
@@ -240,11 +578,11 @@ light_energy = 1.6
 omni_range = 9.0
 
 [node name="PlafonieraS2" type="MeshInstance3D" parent="Luci"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 3.27, -7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.16, 3.27, -8)
 mesh = SubResource("m_plafoniera")
 
 [node name="PlafonieraD2" type="MeshInstance3D" parent="Luci"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 3.27, -7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16, 3.27, -8)
 mesh = SubResource("m_plafoniera")
 
 [node name="Luce2" type="OmniLight3D" parent="Luci"]
@@ -253,11 +591,11 @@ light_energy = 1.6
 omni_range = 9.0
 
 [node name="PlafonieraS3" type="MeshInstance3D" parent="Luci"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 3.27, -13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.16, 3.27, -14)
 mesh = SubResource("m_plafoniera")
 
 [node name="PlafonieraD3" type="MeshInstance3D" parent="Luci"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 3.27, -13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16, 3.27, -14)
 mesh = SubResource("m_plafoniera")
 
 [node name="Luce3" type="OmniLight3D" parent="Luci"]
@@ -266,11 +604,11 @@ light_energy = 1.6
 omni_range = 9.0
 
 [node name="PlafonieraS4" type="MeshInstance3D" parent="Luci"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 3.27, -19)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.16, 3.27, -20)
 mesh = SubResource("m_plafoniera")
 
 [node name="PlafonieraD4" type="MeshInstance3D" parent="Luci"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 3.27, -19)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16, 3.27, -20)
 mesh = SubResource("m_plafoniera")
 
 [node name="Luce4" type="OmniLight3D" parent="Luci"]
@@ -279,17 +617,60 @@ light_energy = 1.6
 omni_range = 9.0
 
 [node name="PlafonieraS5" type="MeshInstance3D" parent="Luci"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 3.27, -25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.16, 3.27, -26)
 mesh = SubResource("m_plafoniera")
 
 [node name="PlafonieraD5" type="MeshInstance3D" parent="Luci"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 3.27, -25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16, 3.27, -26)
 mesh = SubResource("m_plafoniera")
 
 [node name="Luce5" type="OmniLight3D" parent="Luci"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, -25)
 light_energy = 1.6
 omni_range = 9.0
+
+[node name="ColpiLuci" type="StaticBody3D" parent="Luci" groups=["senza_fori"]]
+collision_mask = 0
+
+[node name="PlafonieraS1" type="CollisionShape3D" parent="Luci/ColpiLuci"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.16, 3.27, -2)
+shape = SubResource("s_plafoniera")
+
+[node name="PlafonieraD1" type="CollisionShape3D" parent="Luci/ColpiLuci"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16, 3.27, -2)
+shape = SubResource("s_plafoniera")
+
+[node name="PlafonieraS2" type="CollisionShape3D" parent="Luci/ColpiLuci"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.16, 3.27, -8)
+shape = SubResource("s_plafoniera")
+
+[node name="PlafonieraD2" type="CollisionShape3D" parent="Luci/ColpiLuci"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16, 3.27, -8)
+shape = SubResource("s_plafoniera")
+
+[node name="PlafonieraS3" type="CollisionShape3D" parent="Luci/ColpiLuci"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.16, 3.27, -14)
+shape = SubResource("s_plafoniera")
+
+[node name="PlafonieraD3" type="CollisionShape3D" parent="Luci/ColpiLuci"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16, 3.27, -14)
+shape = SubResource("s_plafoniera")
+
+[node name="PlafonieraS4" type="CollisionShape3D" parent="Luci/ColpiLuci"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.16, 3.27, -20)
+shape = SubResource("s_plafoniera")
+
+[node name="PlafonieraD4" type="CollisionShape3D" parent="Luci/ColpiLuci"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16, 3.27, -20)
+shape = SubResource("s_plafoniera")
+
+[node name="PlafonieraS5" type="CollisionShape3D" parent="Luci/ColpiLuci"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.16, 3.27, -26)
+shape = SubResource("s_plafoniera")
+
+[node name="PlafonieraD5" type="CollisionShape3D" parent="Luci/ColpiLuci"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16, 3.27, -26)
+shape = SubResource("s_plafoniera")
 
 [node name="PostazioneTiro" type="Node3D" parent="."]
 
@@ -305,11 +686,191 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, -0.2)
 mesh = SubResource("m_bancone_fronte")
 
 [node name="Collisione" type="CollisionShape3D" parent="PostazioneTiro/Bancone"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97, 0)
 shape = SubResource("s_bancone")
 
+[node name="CollisioneTappetino" type="CollisionShape3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.006, 0.03)
+shape = SubResource("s_tappetino")
+
+[node name="CollisioneFronte" type="CollisionShape3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, -0.2)
+shape = SubResource("s_bancone_fronte")
+
+[node name="BordoFronte" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97, 0.26)
+mesh = SubResource("m_bordo")
+
+[node name="BordoRetro" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97, -0.26)
+mesh = SubResource("m_bordo")
+
+[node name="Tappetino" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.006, 0.03)
+mesh = SubResource("m_tappetino")
+
+[node name="Striscia0" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia1" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia2" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia3" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia4" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia5" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia6" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia7" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia8" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia9" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia10" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia11" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia12" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia13" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia14" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia15" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia16" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia17" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia18" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia19" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia20" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia21" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia22" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia23" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia24" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia25" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia26" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia27" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia28" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia29" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia30" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia31" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia32" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia33" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia34" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia35" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia36" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia37" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
+[node name="Striscia38" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.97, 0.2735)
+mesh = SubResource("m_striscia_g")
+
+[node name="Striscia39" type="MeshInstance3D" parent="PostazioneTiro/Bancone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0.97, 0.2735)
+mesh = SubResource("m_striscia_n")
+
 [node name="LineaTiro" type="MeshInstance3D" parent="PostazioneTiro"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0012, -0.5)
 mesh = SubResource("m_linea_tiro")
 
 [node name="RinghieraSinistra" type="StaticBody3D" parent="PostazioneTiro"]
@@ -318,31 +879,47 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="Palo1" type="MeshInstance3D" parent="PostazioneTiro/RinghieraSinistra"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -1.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, -1.3)
 mesh = SubResource("m_palo_r")
 
 [node name="Palo2" type="MeshInstance3D" parent="PostazioneTiro/RinghieraSinistra"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -0.43)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, -0.43)
 mesh = SubResource("m_palo_r")
 
 [node name="Palo3" type="MeshInstance3D" parent="PostazioneTiro/RinghieraSinistra"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.43)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0.43)
 mesh = SubResource("m_palo_r")
 
 [node name="Palo4" type="MeshInstance3D" parent="PostazioneTiro/RinghieraSinistra"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 1.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 1.3)
 mesh = SubResource("m_palo_r")
 
 [node name="CorrimanoAlto" type="MeshInstance3D" parent="PostazioneTiro/RinghieraSinistra"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.1, 0)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.978, 0)
 mesh = SubResource("m_corrimano")
 
 [node name="CorrimanoMedio" type="MeshInstance3D" parent="PostazioneTiro/RinghieraSinistra"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.5, 0)
 mesh = SubResource("m_corrimano")
 
+[node name="Piedino1" type="MeshInstance3D" parent="PostazioneTiro/RinghieraSinistra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0075, -1.3)
+mesh = SubResource("m_piedino")
+
+[node name="Piedino2" type="MeshInstance3D" parent="PostazioneTiro/RinghieraSinistra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0075, -0.43)
+mesh = SubResource("m_piedino")
+
+[node name="Piedino3" type="MeshInstance3D" parent="PostazioneTiro/RinghieraSinistra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0075, 0.43)
+mesh = SubResource("m_piedino")
+
+[node name="Piedino4" type="MeshInstance3D" parent="PostazioneTiro/RinghieraSinistra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0075, 1.3)
+mesh = SubResource("m_piedino")
+
 [node name="Collisione" type="CollisionShape3D" parent="PostazioneTiro/RinghieraSinistra"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("s_ringhiera")
 
 [node name="RinghieraDestra" type="StaticBody3D" parent="PostazioneTiro"]
@@ -351,29 +928,101 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="Palo1" type="MeshInstance3D" parent="PostazioneTiro/RinghieraDestra"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -1.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, -1.3)
 mesh = SubResource("m_palo_r")
 
 [node name="Palo2" type="MeshInstance3D" parent="PostazioneTiro/RinghieraDestra"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -0.43)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, -0.43)
 mesh = SubResource("m_palo_r")
 
 [node name="Palo3" type="MeshInstance3D" parent="PostazioneTiro/RinghieraDestra"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.43)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0.43)
 mesh = SubResource("m_palo_r")
 
 [node name="Palo4" type="MeshInstance3D" parent="PostazioneTiro/RinghieraDestra"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 1.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 1.3)
 mesh = SubResource("m_palo_r")
 
 [node name="CorrimanoAlto" type="MeshInstance3D" parent="PostazioneTiro/RinghieraDestra"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.1, 0)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.978, 0)
 mesh = SubResource("m_corrimano")
 
 [node name="CorrimanoMedio" type="MeshInstance3D" parent="PostazioneTiro/RinghieraDestra"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.5, 0)
 mesh = SubResource("m_corrimano")
 
+[node name="Piedino1" type="MeshInstance3D" parent="PostazioneTiro/RinghieraDestra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0075, -1.3)
+mesh = SubResource("m_piedino")
+
+[node name="Piedino2" type="MeshInstance3D" parent="PostazioneTiro/RinghieraDestra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0075, -0.43)
+mesh = SubResource("m_piedino")
+
+[node name="Piedino3" type="MeshInstance3D" parent="PostazioneTiro/RinghieraDestra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0075, 0.43)
+mesh = SubResource("m_piedino")
+
+[node name="Piedino4" type="MeshInstance3D" parent="PostazioneTiro/RinghieraDestra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0075, 1.3)
+mesh = SubResource("m_piedino")
+
 [node name="Collisione" type="CollisionShape3D" parent="PostazioneTiro/RinghieraDestra"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("s_ringhiera")
+
+[node name="ColpiRinghieraSinistra" type="StaticBody3D" parent="PostazioneTiro" groups=["senza_fori"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95, 0, 0.75)
+collision_mask = 0
+
+[node name="Palo1" type="CollisionShape3D" parent="PostazioneTiro/ColpiRinghieraSinistra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, -1.3)
+shape = SubResource("s_palo_colpi")
+
+[node name="Palo2" type="CollisionShape3D" parent="PostazioneTiro/ColpiRinghieraSinistra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, -0.43)
+shape = SubResource("s_palo_colpi")
+
+[node name="Palo3" type="CollisionShape3D" parent="PostazioneTiro/ColpiRinghieraSinistra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0.43)
+shape = SubResource("s_palo_colpi")
+
+[node name="Palo4" type="CollisionShape3D" parent="PostazioneTiro/ColpiRinghieraSinistra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 1.3)
+shape = SubResource("s_palo_colpi")
+
+[node name="CorrimanoAlto" type="CollisionShape3D" parent="PostazioneTiro/ColpiRinghieraSinistra"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.978, 0)
+shape = SubResource("s_corrimano_colpi")
+
+[node name="CorrimanoMedio" type="CollisionShape3D" parent="PostazioneTiro/ColpiRinghieraSinistra"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.5, 0)
+shape = SubResource("s_corrimano_colpi")
+
+[node name="ColpiRinghieraDestra" type="StaticBody3D" parent="PostazioneTiro" groups=["senza_fori"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0, 0.75)
+collision_mask = 0
+
+[node name="Palo1" type="CollisionShape3D" parent="PostazioneTiro/ColpiRinghieraDestra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, -1.3)
+shape = SubResource("s_palo_colpi")
+
+[node name="Palo2" type="CollisionShape3D" parent="PostazioneTiro/ColpiRinghieraDestra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, -0.43)
+shape = SubResource("s_palo_colpi")
+
+[node name="Palo3" type="CollisionShape3D" parent="PostazioneTiro/ColpiRinghieraDestra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0.43)
+shape = SubResource("s_palo_colpi")
+
+[node name="Palo4" type="CollisionShape3D" parent="PostazioneTiro/ColpiRinghieraDestra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 1.3)
+shape = SubResource("s_palo_colpi")
+
+[node name="CorrimanoAlto" type="CollisionShape3D" parent="PostazioneTiro/ColpiRinghieraDestra"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.978, 0)
+shape = SubResource("s_corrimano_colpi")
+
+[node name="CorrimanoMedio" type="CollisionShape3D" parent="PostazioneTiro/ColpiRinghieraDestra"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.5, 0)
+shape = SubResource("s_corrimano_colpi")
